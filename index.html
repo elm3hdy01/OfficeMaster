@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeMaster - متجر خدمات الأوفيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #ffbe0b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text-color: #333;
+            --bg-color: #f5f7ff;
+            --card-bg: white;
+            --header-bg: #ffffff;
+            --footer-bg: #212529;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #b5179e 100%);
+        }
+
+        [data-theme="dark"] {
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --header-bg: #1a1a1a;
+            --footer-bg: #0d0d0d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --light: #2a2a2a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 80px; /* مساحة للقائمة السفلية */
+        }
+        
+        /* التصميم العام */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            background: var(--header-bg);
+            color: var(--text-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            color: var(--accent);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* القائمة السفلية */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--header-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 12px;
+            gap: 4px;
+            position: relative;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(67, 97, 238, 0.85);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        /* الأقسام */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        /* خدمتات */
+        .services {
+            padding: 30px 0;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .category-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .service-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .service-description {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .service-rating {
+            color: #FFC107;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-order, .btn-cart {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .btn-order {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-cart {
+            background: var(--gradient-accent);
+            color: white;
+        }
+        
+        .btn-order:hover, .btn-cart:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* أزرار التحكم في الخدمات (للمسؤولين) */
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-edit, .btn-delete {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        
+        .btn-edit {
+            background: #4cc9f0;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #f72585;
+            color: white;
+        }
+        
+        .btn-edit:hover, .btn-delete:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* صفحة المنتج */
+        .product-page {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .back-to-services {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .back-to-services:hover {
+            text-decoration: underline;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+        
+        .product-gallery {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .product-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .product-details {
+            padding: 0;
+        }
+        
+        .product-title {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            color: var(--secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-direction: column;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+        }
+        
+        .quantity-btn {
+            background: #f5f5f5;
+            border: none;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            border-left: 2px solid #ddd;
+            border-right: 2px solid #ddd;
+            font-size: 18px;
+        }
+        
+        .btn-add-to-cart, .btn-buy-now {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .btn-buy-now {
+            background: var(--gradient-accent);
+        }
+        
+        .btn-add-to-cart:hover, .btn-buy-now:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* قسم الفيديوهات */
+        .videos {
+            padding: 30px 0;
+            background: var(--light);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-placeholder {
+            height: 180px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .video-content {
+            padding: 15px;
+        }
+        
+        .video-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+            font-size: 18px;
+        }
+        
+        .video-content p {
+            color: var(--secondary);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* أزرار التحكم في الفيديوهات (للمسؤولين) */
+        .video-admin-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+            padding: 30px 0;
+            background: var(--light);
+        }
+        
+        .dashboard-container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .dashboard-title {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: var(--gradient);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+        }
+        
+        .dashboard-actions {
+            margin-bottom: 25px;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .admin-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .item-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .item-list li {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        /* إدخال رفع الصور */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-input {
+            display: none;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 12px 15px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .file-upload-label:hover {
+            border-color: var(--primary);
+        }
+        
+        .file-upload-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .file-upload-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .cart-items {
+            margin: 15px 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-left: 12px;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-size: 16px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .quantity-input {
+            width: 35px;
+            height: 28px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 5px;
+            font-size: 14px;
+        }
+        
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ff4757;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 2px solid #eee;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .cart-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        /* responsive */
+        @media (min-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: row;
+            }
+            
+            .btn-add-to-cart, .btn-buy-now {
+                width: auto;
+            }
+            
+            .cart-actions {
+                flex-direction: row;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .services-grid, .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-stats, .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>OfficeMaster</span>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>خدمات Office الاحترافية لكل احتياجاتك</h1>
+                <p>نقدم لك أفضل خدمات Excel وWord وPowerPoint بتصميم احترافي وجودة عالية وسرعة في التنفيذ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأقسام -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">الكل</button>
+                <button class="category-btn" data-category="excel">Excel</button>
+                <button class="category-btn" data-category="word">Word</button>
+                <button class="category-btn" data-category="powerpoint">PowerPoint</button>
+            </div>
+            
+            <div class="services-grid" id="services-container">
+                <!-- سيتم إضافة الخدمات ديناميكيًا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة المنتج -->
+    <section class="product-page" id="product-page">
+        <div class="container">
+            <a class="back-to-services" id="back-to-services">&larr; العودة إلى الخدمات</a>
+            
+            <div class="product-container">
+                <div class="product-gallery">
+                    <img src="" alt="Product Image" id="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <h2 class="product-title" id="product-title"></h2>
+                    <div class="product-price" id="product-price"></div>
+                    <p class="product-description" id="product-description"></p>
+                    
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" id="decrease-qty">-</button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1">
+                            <button class="quantity-btn" id="increase-qty">+</button>
+                        </div>
+                        
+                        <button class="btn-add-to-cart" id="add-to-cart">أضف إلى السلة</button>
+                        <button class="btn-buy-now" id="buy-now">شراء الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفيديوهات -->
+    <section class="videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">الفيديوهات</h2>
+            
+            <div class="video-grid" id="videos-container">
+                <!-- سيتم إضافة الفيديوهات ديناميكيًا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2 class="modal-title">تسجيل الدخول</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="btn-order">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-dashboard" id="admin-dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">لوحة تحكم المسؤول</h2>
+                    <button id="close-dashboard" class="btn-order">تسجيل الخروج</button>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-services">0</div>
+                        <div class="stat-label">إجمالي الخدمات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-videos">0</div>
+                        <div class="stat-label">إجمالي الفيديوهات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-orders">0</div>
+                        <div class="stat-label">إجمالي الطلبات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-revenue">0 جنيه</div>
+                        <div class="stat-label">إجمالي الإيرادات</div>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h3>إدارة الخدمات</h3>
+                    <form id="service-form">
+                        <input type="hidden" id="service-id">
+                        <div class="form-group">
+                            <label for="service-title">عنوان الخدمة</label>
+                            <input type="text" id="service-title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-price">سعر الخدمة (جنيه)</label>
+                            <input type="number" id="service-price" required min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-category">التصنيف</label>
+                            <select id="service-category" required>
+                                <option value="excel">Excel</option>
+                                <option value="word">Word</option>
+                                <option value="powerpoint">PowerPoint</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-description">وصف الخدمة</label>
+                            <textarea id="service-description" required rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>صورة الخدمة</label>
+                            <div class="file-upload">
+                                <input type="file" id="service-image-upload" class="file-upload-input" accept="image/*">
+                                <label for="service-image-upload" class="file-upload-label">
+                                    <i class="fas fa-upload"></i> اختر صورة للخدمة
+                                </label>
+                                <div class="file-upload-preview" id="service-image-preview"></div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-order" id="save-service">حفظ الخدمة</button>
+                        <button type="button" class="btn-buy-now" id="cancel-edit" style="display: none;">إلغاء التعديل</button>
+                    </form>
+                    
+                    <h3 style="margin-top: 30px;">الخدمات الحالية</h3>
+                    <ul class="item-list" id="services-list">
+                        <!-- سيتم ملئها ديناميكيًا -->
+                    </ul>
+                </div>
+                
+                <div class="admin-section">
+                    <h3>إدارة الفيديوهات</h3>
+                    <form id="video-form">
+                        <input type="hidden" id="video-id">
+                        <div class="form-group">
+                            <label for="video-title">عنوان الفيديو</label>
+                            <input type="text" id="video-title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="video-description">وصف الفيديو</label>
+                            <textarea id="video-description" required rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="video-url">رابط الفيديو (Youtube)</label>
+                            <input type="url" id="video-url" required placeholder="https://www.youtube.com/embed/...">
+                        </div>
+                        
+                        <button type="submit" class="btn-order" id="save-video">حفظ الفيديو</button>
+                        <button type="button" class="btn-buy-now" id="cancel-video-edit" style="display: none;">إلغاء التعديل</button>
+                    </form>
+                    
+                    <h3 style="margin-top: 30px;">الفيديوهات الحالية</h3>
+                    <ul class="item-list" id="videos-list">
+                        <!-- سيتم ملئها ديناميكيًا -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h2 class="modal-title">سلة التسوق</h2>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cart-total-price">0 جنيه</span>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn-order" id="continue-shopping">مواصلة التسوق</button>
+                <button class="btn-buy-now" id="checkout">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- القائمة السفلية -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home nav-icon"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#services" class="nav-item">
+            <i class="fas fa-concierge-bell nav-icon"></i>
+            <span>الخدمات</span>
+        </a>
+        <a href="#videos" class="nav-item">
+            <i class="fas fa-play-circle nav-icon"></i>
+            <span>الفيديوهات</span>
+        </a>
+        <a href="#" class="nav-item" id="cart-nav">
+            <i class="fas fa-shopping-cart nav-icon"></i>
+            <span>السلة</span>
+        </a>
+        <a href="#" class="nav-item" id="login-nav">
+            <i class="fas fa-user nav-icon"></i>
+            <span>الحساب</span>
+        </a>
+    </nav>
+
+    <script>
+        // بيانات المستخدمين المسموح لهم
+        const allowedUsers = {
+            "owner": { username: "admin", password: "admin123", role: "owner" },
+            "admin1": { username: "admin1", password: "admin456", role: "admin" },
+            "admin2": { username: "admin2", password: "admin789", role: "admin" }
+        };
+
+        // بيانات التخزين المحلي
+        let services = JSON.parse(localStorage.getItem('officeMasterServices')) || [
+            {
+                id: 1,
+                title: "تحليل البيانات في Excel",
+                price: 150,
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                description: "تحليل بياناتك وإنشاء تقارير تفاعلية مع رسومات بيانية ودوال متقدمة ولوحات تحكم متكاملة.",
+                category: "excel"
+            },
+            {
+                id: 2,
+                title: "تصميم التقارير في Word",
+                price: 100,
+                image: "https://images.unsplash.com/photo-1549056572-75914d6d7e1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                description: "تصميم تقارير احترافية بتنسيق متقن مع إدراج الجداول والصور والتنسيق المتقدم والعناصر التفاعلية.",
+                category: "word"
+            },
+            {
+                id: 3,
+                title: "عروض PowerPoint احترافية",
+                price: 200,
+                image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                description: "تصميم عروض تقديمية مذهلة مع رسوم متحركة وتصميم عصري يجذب انتباه الحضور وتجربة مستخدم فريدة.",
+                category: "powerpoint"
+            }
+        ];
+
+        let videos = JSON.parse(localStorage.getItem('officeMasterVideos')) || [
+            {
+                id: 1,
+                title: "كيفية إنشاء جداول بيانات متقدمة",
+                description: "شاهد كيفية إنشاء جداول بيانات متقدمة في Excel باستخدام أحدث التقنيات",
+                url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 2,
+                title: "نصائح لتنسيق المستندات",
+                description: "تعلم أفضل النصائح لتنسيق مستندات Word بشكل احترافي ومتقدم",
+                url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            }
+        ];
+
+        let orders = JSON.parse(localStorage.getItem('officeMasterOrders')) || [];
+
+        // سلة التسوق
+        let cart = [];
+        let currentProductId = null;
+        let currentTheme = 'light';
+        let isEditingService = false;
+        let isEditingVideo = false;
+
+        // تهيئة التطبيق
+        function initApp() {
+            // تحميل السلة من localStorage إذا كانت موجودة
+            const savedCart = localStorage.getItem('officeMasterCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartCount();
+            }
+            
+            // تحميل الثيم من localStorage إذا كان موجودًا
+            const savedTheme = localStorage.getItem('officeMasterTheme');
+            if (savedTheme) {
+                currentTheme = savedTheme;
+                document.body.setAttribute('data-theme', currentTheme);
+                updateThemeIcon();
+            }
+            
+            // عرض الخدمات والفيديوهات
+            renderServices();
+            renderVideos();
+            updateAdminStats();
+            
+            // تهيئة أحداث الواجهة
+            initEvents();
+        }
+
+        // عرض الخدمات
+        function renderServices() {
+            const servicesContainer = document.getElementById('services-container');
+            servicesContainer.innerHTML = '';
+            
+            services.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.setAttribute('data-category', service.category);
+                
+                serviceCard.innerHTML = `
+                    <div class="service-image">
+                        <img src="${service.image}" alt="${service.title}">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">${service.title}</h3>
+                        <div class="service-price">${service.price} جنيه</div>
+                        <p class="service-description">${service.description}</p>
+                        <div class="service-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn-order view-product" data-id="${service.id}">طلب الآن</button>
+                            <button class="btn-cart add-to-cart" data-id="${service.id}"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                        <div class="admin-actions" style="display: none;">
+                            <button class="btn-edit edit-service" data-id="${service.id}">تعديل</button>
+                            <button class="btn-delete delete-service" data-id="${service.id}">حذف</button>
+                        </div>
+                    </div>
+                `;
+                
+                servicesContainer.appendChild(serviceCard);
+            });
+            
+            // عرض قائمة الخدمات في لوحة التحكم
+            renderServicesList();
+        }
+
+        // عرض قائمة الخدمات في لوحة التحكم
+        function renderServicesList() {
+            const servicesList = document.getElementById('services-list');
+            servicesList.innerHTML = '';
+            
+            services.forEach(service => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-title">${service.title}</div>
+                        <div class="item-price">${service.price} جنيه</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit edit-service-list" data-id="${service.id}">تعديل</button>
+                        <button class="btn-delete delete-service-list" data-id="${service.id}">حذف</button>
+                    </div>
+                `;
+                
+                servicesList.appendChild(listItem);
+            });
+        }
+
+        // عرض الفيديوهات
+        function renderVideos() {
+            const videosContainer = document.getElementById('videos-container');
+            videosContainer.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.setAttribute('data-video', video.url);
+                
+                videoCard.innerHTML = `
+                    <div class="video-placeholder">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="video-content">
+                        <h3>${video.title}</h3>
+                        <p>${video.description}</p>
+                    </div>
+                    <div class="video-admin-actions" style="display: none;">
+                        <button class="btn-edit edit-video" data-id="${video.id}">تعديل</button>
+                        <button class="btn-delete delete-video" data-id="${video.id}">حذف</button>
+                    </div>
+                `;
+                
+                videosContainer.appendChild(videoCard);
+            });
+            
+            // عرض قائمة الفيديوهات في لوحة التحكم
+            renderVideosList();
+        }
+
+        // عرض قائمة الفيديوهات في لوحة التحكم
+        function renderVideosList() {
+            const videosList = document.getElementById('videos-list');
+            videosList.innerHTML = '';
+            
+            videos.forEach(video => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-title">${video.title}</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit edit-video-list" data-id="${video.id}">تعديل</button>
+                        <button class="btn-delete delete-video-list" data-id="${video.id}">حذف</button>
+                    </div>
+                `;
+                
+                videosList.appendChild(listItem);
+            });
+        }
+
+        // تحديث إحصائيات لوحة التحكم
+        function updateAdminStats() {
+            document.getElementById('total-services').textContent = services.length;
+            document.getElementById('total-videos').textContent = videos.length;
+            document.getElementById('total-orders').textContent = orders.length;
+            
+            const totalRevenue = orders.reduce((total, order) => total + order.total, 0);
+            document.getElementById('total-revenue').textContent = `${totalRevenue} جنيه`;
+        }
+
+        // تهيئة الأحداث
+        function initEvents() {
+            // أحداث الأزرار
+            document.addEventListener('click', function(e) {
+                // عرض المنتج
+                if (e.target.classList.contains('view-product')) {
+                    const productId = e.target.getAttribute('data-id');
+                    showProductPage(productId);
+                }
+                
+                // إضافة إلى السلة
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = e.target.getAttribute('data-id');
+                    addToCart(productId, 1);
+                }
+                
+                // تعديل خدمة
+                if (e.target.classList.contains('edit-service') || e.target.classList.contains('edit-service-list')) {
+                    const serviceId = e.target.getAttribute('data-id');
+                    editService(serviceId);
+                }
+                
+                // حذف خدمة
+                if (e.target.classList.contains('delete-service') || e.target.classList.contains('delete-service-list')) {
+                    const serviceId = e.target.getAttribute('data-id');
+                    deleteService(serviceId);
+                }
+                
+                // تعديل فيديو
+                if (e.target.classList.contains('edit-video') || e.target.classList.contains('edit-video-list')) {
+                    const videoId = e.target.getAttribute('data-id');
+                    editVideo(videoId);
+                }
+                
+                // حذف فيديو
+                if (e.target.classList.contains('delete-video') || e.target.classList.contains('delete-video-list')) {
+                    const videoId = e.target.getAttribute('data-id');
+                    deleteVideo(videoId);
+                }
+            });
+            
+            document.getElementById('back-to-services').addEventListener('click', function() {
+                document.getElementById('services').style.display = 'block';
+                document.getElementById('product-page').style.display = 'none';
+            });
+            
+            document.getElementById('add-to-cart').addEventListener('click', function() {
+                const quantity = parseInt(document.getElementById('quantity').value);
+                addToCart(currentProductId, quantity);
+            });
+            
+            document.getElementById('buy-now').addEventListener('click', function() {
+                const quantity = parseInt(document.getElementById('quantity').value);
+                const product = services.find(s => s.id == currentProductId);
+                
+                if (product && quantity > 0) {
+                    orderViaWhatsapp(product.title, product.price, quantity);
+                }
+            });
+            
+            document.getElementById('increase-qty').addEventListener('click', function() {
+                const quantityInput = document.getElementById('quantity');
+                quantityInput.value = parseInt(quantityInput.value) + 1;
+            });
+            
+            document.getElementById('decrease-qty').addEventListener('click', function() {
+                const quantityInput = document.getElementById('quantity');
+                if (parseInt(quantityInput.value) > 1) {
+                    quantityInput.value = parseInt(quantityInput.value) - 1;
+                }
+            });
+            
+            document.getElementById('cart-nav').addEventListener('click', function(e) {
+                e.preventDefault();
+                showCart();
+            });
+            
+            document.getElementById('login-nav').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('login-modal').style.display = 'flex';
+            });
+            
+            document.getElementById('close-login').addEventListener('click', function() {
+                document.getElementById('login-modal').style.display = 'none';
+            });
+            
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // التحقق من بيانات المستخدم
+                let userFound = false;
+                for (const key in allowedUsers) {
+                    if (allowedUsers[key].username === username && allowedUsers[key].password === password) {
+                        userFound = true;
+                        // إخفاء نموذج تسجيل الدخول
+                        document.getElementById('login-modal').style.display = 'none';
+                        
+                        // إظهار لوحة التحكم
+                        document.getElementById('admin-dashboard').style.display = 'block';
+                        
+                        // إظهار أزرار التحكم للمسؤولين
+                        document.querySelectorAll('.admin-actions, .video-admin-actions').forEach(el => {
+                            el.style.display = 'flex';
+                        });
+                        
+                        // التمرير إلى لوحة التحكم
+                        window.scrollTo({
+                            top: document.getElementById('admin-dashboard').offsetTop,
+                            behavior: 'smooth'
+                        });
+                        
+                        break;
+                    }
+                }
+                
+                if (!userFound) {
+                    alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+                }
+            });
+            
+            document.getElementById('close-dashboard').addEventListener('click', function() {
+                document.getElementById('admin-dashboard').style.display = 'none';
+                
+                // إخفاء أزرار التحكم للمسؤولين
+                document.querySelectorAll('.admin-actions, .video-admin-actions').forEach(el => {
+                    el.style.display = 'none';
+                });
+            });
+            
+            document.getElementById('theme-toggle').addEventListener('click', function() {
+                if (currentTheme === 'light') {
+                    currentTheme = 'dark';
+                } else {
+                    currentTheme = 'light';
+                }
+                
+                document.body.setAttribute('data-theme', currentTheme);
+                localStorage.setItem('officeMasterTheme', currentTheme);
+                updateThemeIcon();
+            });
+            
+            document.getElementById('close-cart').addEventListener('click', function() {
+                document.getElementById('cart-modal').style.display = 'none';
+            });
+            
+            document.getElementById('continue-shopping').addEventListener('click', function() {
+                document.getElementById('cart-modal').style.display = 'none';
+            });
+            
+            document.getElementById('checkout').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('سلة التسوق فارغة');
+                    return;
+                }
+                
+                let message = 'مرحبًا، أرغب في طلب الخدمات التالية:\n\n';
+                let totalPrice = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    message += `- ${item.title} (الكمية: ${item.quantity}) - السعر: ${itemTotal} جنيه\n`;
+                });
+                
+                message += `\nالإجمالي: ${totalPrice} جنيه\n\nأرجو التواصل معي لإكمال الطلب.`;
+                
+                const phoneNumber = "201116506278";
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+                
+                // حفظ الطلب
+                const order = {
+                    id: Date.now(),
+                    items: [...cart],
+                    total: totalPrice,
+                    date: new Date().toLocaleDateString('ar-EG')
+                };
+                
+                orders.push(order);
+                localStorage.setItem('officeMasterOrders', JSON.stringify(orders));
+                
+                // تفريغ السلة بعد الطلب
+                cart = [];
+                saveCart();
+                updateCartCount();
+                document.getElementById('cart-modal').style.display = 'none';
+                
+                // تحديث الإحصائيات
+                updateAdminStats();
+            });
+            
+            // أحداث التصنيفات
+            document.querySelectorAll('.category-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    document.querySelectorAll('.category-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // إضافة النشاط للزر المختار
+                    this.classList.add('active');
+                    
+                    // تطبيق الفلترة
+                    const category = this.getAttribute('data-category');
+                    filterServices(category);
+                });
+            });
+            
+            // أحداث الفيديوهات
+            document.querySelectorAll('.video-card').forEach(video => {
+                video.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('btn-edit') && !e.target.classList.contains('btn-delete')) {
+                        const videoUrl = this.getAttribute('data-video');
+                        window.open(videoUrl, '_blank');
+                    }
+                });
+            });
+            
+            // أحداث إدارة الخدمات
+            document.getElementById('service-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveService();
+            });
+            
+            document.getElementById('cancel-edit').addEventListener('click', function() {
+                resetServiceForm();
+            });
+            
+            document.getElementById('service-image-upload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('service-image-preview').innerHTML = `
+                            <img src="${e.target.result}" alt="معاينة الصورة">
+                        `;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // أحداث إدارة الفيديوهات
+            document.getElementById('video-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveVideo();
+            });
+            
+            document.getElementById('cancel-video-edit').addEventListener('click', function() {
+                resetVideoForm();
+            });
+        }
+
+        // دالة للطلب عبر واتساب
+        function orderViaWhatsapp(serviceName, servicePrice, quantity) {
+            const phoneNumber = "201116506278";
+            const totalPrice = servicePrice * quantity;
+            const message = `مرحبًا، أرغب في طلب خدمة: ${serviceName} 
+الكمية: ${quantity}
+سعر الوحدة: ${servicePrice} جنيه
+السعر الإجمالي: ${totalPrice} جنيه
+
+الخدمة تشمل:
+- تصميم احترافي
+- دعم فني متكامل
+- مراجعات مجانية
+- تسليم في الوقت المحدد
+
+أرجو التواصل معي لإكمال الطلب.`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+        
+        // إضافة إلى السلة
+        function addToCart(productId, quantity) {
+            const product = services.find(s => s.id == productId);
+            
+            if (product) {
+                // التحقق إذا كان المنتج موجود بالفعل في السلة
+                const existingItemIndex = cart.findIndex(item => item.id == productId);
+                
+                if (existingItemIndex !== -1) {
+                    // إذا كان المنتج موجود، نزيد الكمية
+                    cart[existingItemIndex].quantity += quantity;
+                } else {
+                    // إذا لم يكن موجود، نضيفه جديد
+                    cart.push({
+                        id: product.id,
+                        title: product.title,
+                        price: product.price,
+                        quantity: quantity,
+                        image: product.image
+                    });
+                }
+                
+                // حفظ السلة في localStorage
+                saveCart();
+                
+                // تحديث عدد العناصر في السلة
+                updateCartCount();
+                
+                // إظهار رسالة تأكيد
+                alert(`تم إضافة ${quantity} من ${product.title} إلى السلة`);
+            }
+        }
+        
+        // حفظ السلة في localStorage
+        function saveCart() {
+            localStorage.setItem('officeMasterCart', JSON.stringify(cart));
+        }
+        
+        // عرض صفحة المنتج
+        function showProductPage(productId) {
+            const product = services.find(s => s.id == productId);
+            if (!product) return;
+            
+            currentProductId = productId;
+            
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('product-price').textContent = `${product.price} جنيه`;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('quantity').value = 1;
+            
+            document.getElementById('services').style.display = 'none';
+            document.getElementById('product-page').style.display = 'block';
+            
+            window.scrollTo({
+                top: document.getElementById('product-page').offsetTop,
+                behavior: 'smooth'
+            });
+        }
+        
+        // تحديث عدد العناصر في السلة
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // إزالة أي badge موجود مسبقًا
+            const existingBadge = document.querySelector('.cart-badge');
+            if (existingBadge) {
+                existingBadge.remove();
+            }
+            
+            // إضافة badge جديد إذا كان هناك عناصر في السلة
+            if (totalItems > 0) {
+                const cartBadge = document.createElement('span');
+                cartBadge.className = 'cart-badge';
+                cartBadge.textContent = totalItems;
+                document.getElementById('cart-nav').appendChild(cartBadge);
+            }
+        }
+        
+        // إظهار سلة التسوق
+        function showCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; padding: 20px;">سلة التسوق فارغة</p>';
+                document.getElementById('cart-total-price').textContent = '0 جنيه';
+                document.getElementById('cart-modal').style.display = 'flex';
+                return;
+            }
+            
+            let totalPrice = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-price">${item.price} جنيه</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-cart-qty" data-index="${index}">-</button>
+                            <input type="number" class="quantity-input cart-quantity" value="${item.quantity}" min="1" data-index="${index}">
+                            <button class="quantity-btn increase-cart-qty" data-index="${index}">+</button>
+                        </div>
+                    </div>
+                    <button class="cart-item-remove remove-from-cart" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            document.getElementById('cart-total-price').textContent = `${totalPrice} جنيه`;
+            document.getElementById('cart-modal').style.display = 'flex';
+            
+            // إضافة event listeners للأزرار الجديدة
+            document.querySelectorAll('.decrease-cart-qty').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    updateCartItemQuantity(index, cart[index].quantity - 1);
+                });
+            });
+            
+            document.querySelectorAll('.increase-cart-qty').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    updateCartItemQuantity(index, cart[index].quantity + 1);
+                });
+            });
+            
+            document.querySelectorAll('.cart-quantity').forEach(input => {
+                input.addEventListener('change', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    updateCartItemQuantity(index, parseInt(this.value));
+                });
+            });
+            
+            document.querySelectorAll('.remove-from-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeFromCart(index);
+                });
+            });
+        }
+        
+        // تحديث كمية العنصر في السلة
+        function updateCartItemQuantity(index, newQuantity) {
+            if (newQuantity < 1) newQuantity = 1;
+            
+            cart[index].quantity = newQuantity;
+            saveCart();
+            updateCartCount();
+            showCart();
+        }
+        
+        // إزالة عنصر من السلة
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartCount();
+            showCart();
+        }
+        
+        // تطبيق الفلترة على الخدمات
+        function filterServices(category) {
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            serviceCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // تحديث أيقونة الثيم
+        function updateThemeIcon() {
+            const themeIcon = document.querySelector('#theme-toggle i');
+            if (currentTheme === 'light') {
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+        
+        // إضافة/تعديل خدمة
+        function saveService() {
+            const title = document.getElementById('service-title').value;
+            const price = parseInt(document.getElementById('service-price').value);
+            const category = document.getElementById('service-category').value;
+            const description = document.getElementById('service-description').value;
+            const serviceId = document.getElementById('service-id').value;
+            
+            // الحصول على صورة الخدمة
+            const imageInput = document.getElementById('service-image-upload');
+            let image = '';
+            
+            if (imageInput.files.length > 0) {
+                const file = imageInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    image = e.target.result;
+                    completeSaveService(serviceId, title, price, category, description, image);
+                };
+                reader.readAsDataURL(file);
+            } else if (serviceId && isEditingService) {
+                // إذا كان تعديلاً ولم يتم تغيير الصورة، استخدم الصورة الحالية
+                const existingService = services.find(s => s.id == serviceId);
+                image = existingService.image;
+                completeSaveService(serviceId, title, price, category, description, image);
+            } else {
+                alert('يرجى اختيار صورة للخدمة');
+            }
+        }
+        
+        function completeSaveService(serviceId, title, price, category, description, image) {
+            if (serviceId && isEditingService) {
+                // تعديل خدمة موجودة
+                const index = services.findIndex(s => s.id == serviceId);
+                if (index !== -1) {
+                    services[index] = {
+                        id: services[index].id,
+                        title,
+                        price,
+                        category,
+                        description,
+                        image
+                    };
+                }
+            } else {
+                // إضافة خدمة جديدة
+                const newId = services.length > 0 ? Math.max(...services.map(s => s.id)) + 1 : 1;
+                services.push({
+                    id: newId,
+                    title,
+                    price,
+                    category,
+                    description,
+                    image
+                });
+            }
+            
+            // حفظ الخدمات وتحديث الواجهة
+            localStorage.setItem('officeMasterServices', JSON.stringify(services));
+            renderServices();
+            updateAdminStats();
+            resetServiceForm();
+            
+            alert(isEditingService ? 'تم تعديل الخدمة بنجاح' : 'تم إضافة الخدمة بنجاح');
+        }
+        
+        // تعديل خدمة
+        function editService(serviceId) {
+            const service = services.find(s => s.id == serviceId);
+            if (!service) return;
+            
+            document.getElementById('service-id').value = service.id;
+            document.getElementById('service-title').value = service.title;
+            document.getElementById('service-price').value = service.price;
+            document.getElementById('service-category').value = service.category;
+            document.getElementById('service-description').value = service.description;
+            
+            // عرض معاينة الصورة الحالية
+            document.getElementById('service-image-preview').innerHTML = `
+                <img src="${service.image}" alt="معاينة الصورة">
+            `;
+            
+            // تغيير نص زر الحفظ وإظهار زر الإلغاء
+            document.getElementById('save-service').textContent = 'تعديل الخدمة';
+            document.getElementById('cancel-edit').style.display = 'inline-block';
+            
+            isEditingService = true;
+            
+            // التمرير إلى نموذج الخدمة
+            document.getElementById('service-form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // حذف خدمة
+        function deleteService(serviceId) {
+            if (confirm('هل أنت متأكد من حذف هذه الخدمة؟')) {
+                services = services.filter(s => s.id != serviceId);
+                localStorage.setItem('officeMasterServices', JSON.stringify(services));
+                renderServices();
+                updateAdminStats();
+                alert('تم حذف الخدمة بنجاح');
+            }
+        }
+        
+        // إعادة تعيين نموذج الخدمة
+        function resetServiceForm() {
+            document.getElementById('service-id').value = '';
+            document.getElementById('service-title').value = '';
+            document.getElementById('service-price').value = '';
+            document.getElementById('service-category').value = 'excel';
+            document.getElementById('service-description').value = '';
+            document.getElementById('service-image-upload').value = '';
+            document.getElementById('service-image-preview').innerHTML = '';
+            document.getElementById('save-service').textContent = 'حفظ الخدمة';
+            document.getElementById('cancel-edit').style.display = 'none';
+            
+            isEditingService = false;
+        }
+        
+        // إضافة/تعديل فيديو
+        function saveVideo() {
+            const title = document.getElementById('video-title').value;
+            const description = document.getElementById('video-description').value;
+            const url = document.getElementById('video-url').value;
+            const videoId = document.getElementById('video-id').value;
+            
+            if (videoId && isEditingVideo) {
+                // تعديل فيديو موجود
+                const index = videos.findIndex(v => v.id == videoId);
+                if (index !== -1) {
+                    videos[index] = {
+                        id: videos[index].id,
+                        title,
+                        description,
+                        url
+                    };
+                }
+            } else {
+                // إضافة فيديو جديد
+                const newId = videos.length > 0 ? Math.max(...videos.map(v => v.id)) + 1 : 1;
+                videos.push({
+                    id: newId,
+                    title,
+                    description,
+                    url
+                });
+            }
+            
+            // حفظ الفيديوهات وتحديث الواجهة
+            localStorage.setItem('officeMasterVideos', JSON.stringify(videos));
+            renderVideos();
+            updateAdminStats();
+            resetVideoForm();
+            
+            alert(isEditingVideo ? 'تم تعديل الفيديو بنجاح' : 'تم إضافة الفيديو بنجاح');
+        }
+        
+        // تعديل فيديو
+        function editVideo(videoId) {
+            const video = videos.find(v => v.id == videoId);
+            if (!video) return;
+            
+            document.getElementById('video-id').value = video.id;
+            document.getElementById('video-title').value = video.title;
+            document.getElementById('video-description').value = video.description;
+            document.getElementById('video-url').value = video.url;
+            
+            // تغيير نص زر الحفظ وإظهار زر الإلغاء
+            document.getElementById('save-video').textContent = 'تعديل الفيديو';
+            document.getElementById('cancel-video-edit').style.display = 'inline-block';
+            
+            isEditingVideo = true;
+            
+            // التمرير إلى نموذج الفيديو
+            document.getElementById('video-form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // حذف فيديو
+        function deleteVideo(videoId) {
+            if (confirm('هل أنت متأكد من حذف هذا الفيديو؟')) {
+                videos = videos.filter(v => v.id != videoId);
+                localStorage.setItem('officeMasterVideos', JSON.stringify(videos));
+                renderVideos();
+                updateAdminStats();
+                alert('تم حذف الفيديو بنجاح');
+            }
+        }
+        
+        // إعادة تعيين نموذج الفيديو
+        function resetVideoForm() {
+            document.getElementById('video-id').value = '';
+            document.getElementById('video-title').value = '';
+            document.getElementById('video-description').value = '';
+            document.getElementById('video-url').value = '';
+            document.getElementById('save-video').textContent = 'حفظ الفيديو';
+            document.getElementById('cancel-video-edit').style.display = 'none';
+            
+            isEditingVideo = false;
+        }
+        
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
